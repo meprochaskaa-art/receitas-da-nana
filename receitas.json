@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "id": "brownie-da-dona-lina",
+  "titulo": "Brownie da Dona Lina",
+  "ingredientes": [
+   "1 copo de manteiga",
+   "4 ovos",
+   "1/2 copo de açúcar",
+   "3 colheres de chocolate",
+   "1 copo de mel",
+   "cravo moído",
+   "canela",
+   "noz moscada",
+   "2 copos de nozes e castanhas picadas",
+   "baunilha a gosto",
+   "1 copo de farinha"
+  ],
+  "preparo": [
+   "Junte todos os ingredientes em uma bacia",
+   "Misture bem até ficar homogêneo",
+   "Leve ao forno em forma untada, forno em 200º até assar",
+   "Retire e cubra com glacê de açúcar com o brownie ainda quente",
+   "Corte em quadradinhos e sirva."
+  ]
+ }
+]
