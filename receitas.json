@@ -39,5 +39,23 @@
    "Misture bem todos os ingredientes, use o leite gradualmente até dar ponto na massa.",
    "Frite colheradas em óleo bem quente, depois, enrole em açúcar e canela enquanto ainda estiver quente."
   ]
+ },
+ {
+  "id": "paozinho-de-minuto",
+  "titulo": "Pãozinho de minuto",
+  "ingredientes": [
+   "12 colheres de farinha de trigo",
+   "1 ovo",
+   "2 colheres de manteiga",
+   "sal a gosto",
+   "1 colher rasa de fermento em pó",
+   "Pedacinhos de queijo ou presunto"
+  ],
+  "preparo": [
+   "Misture os ingredientes numa bacia.",
+   "Amasse e sove bem a massa",
+   "Adicione pedacinhos de queijo ou presunto.",
+   "Leve ao forno quente até dourar."
+  ]
  }
 ]
