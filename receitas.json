@@ -86,5 +86,25 @@
    "Se necessário use um processador.",
    "Recheie o Perú e asse no forno"
   ]
+ },
+ {
+  "id": "lombo-recheado-da-simone",
+  "titulo": "Lombo Recheado da Simone",
+  "ingredientes": [
+   "Um Lombo",
+   "Temperos a gosto",
+   "Queijo Mussarela",
+   "Presunto",
+   "Rodelas de Ovos",
+   "Azeitonas"
+  ],
+  "preparo": [
+   "Abra o lombo ao meio sem dividir, bata com o martelo de carne para alongar um pouco.",
+   "Ir colocando fatias do queijo, presunto, as rodelas de ovo e azeitonas.",
+   "Feche o lombo e amarre com um barbante.",
+   "Lambuze com manteiga e leve ao forno até dourar.",
+   "Durante o forno, vá regando com vinho de alho e ir virando.",
+   "Deixe esfriar um pouco e corte, se não desmancha."
+  ]
  }
 ]
