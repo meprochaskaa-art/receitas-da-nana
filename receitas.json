@@ -57,5 +57,34 @@
    "Adicione pedacinhos de queijo ou presunto.",
    "Leve ao forno quente até dourar."
   ]
+ },
+ {
+  "id": "recheio-do-peru",
+  "titulo": "Recheio do Perú",
+  "ingredientes": [
+   "1,5 kg de patinho moído",
+   "300g de lombo de porco",
+   "400g de bacon com toucinho gordo.",
+   "3 linguiças grossas de lombo de porco.",
+   "2 paios.",
+   "200g de presunto cru.",
+   "1 peito grande de frango.",
+   "6 ovos.",
+   "8 pães amanhecidos descascados.",
+   "1 colher de café de noz moscada.",
+   "1 colher de sobremesa de sal.",
+   "Salsinha e cebolinha picadas (mais salsinha do que cebolinha)",
+   "150g de pinole.",
+   "300g de noz.",
+   "150g de uva passa.",
+   "1 pitada de pimenta tabasco.",
+   "1 cálice de conhaque.",
+   "1 cálice de vinho branco."
+  ],
+  "preparo": [
+   "Misture bem os ingredientes",
+   "Se necessário use um processador.",
+   "Recheie o Perú e asse no forno"
+  ]
  }
 ]
