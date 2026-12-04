@@ -22,5 +22,22 @@
    "Retire e cubra com glacê de açúcar com o brownie ainda quente",
    "Corte em quadradinhos e sirva."
   ]
+ },
+ {
+  "id": "puladinhos",
+  "titulo": "Puladinhos",
+  "ingredientes": [
+   "10 colheres de farinha de trigo",
+   "1 colher de manteiga",
+   "3 colheres de açúcar",
+   "1 colher de fermento",
+   "2 ovos",
+   "sal a gosto",
+   "leite para dar ponto"
+  ],
+  "preparo": [
+   "Misture bem todos os ingredientes, use o leite gradualmente até dar ponto na massa.",
+   "Frite colheradas em óleo bem quente, depois, enrole em açúcar e canela enquanto ainda estiver quente."
+  ]
  }
 ]
