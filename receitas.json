@@ -1,14 +1,19 @@
 [
  {
-  "id": "arroz-doce",
-  "titulo": "Arroz Doce (exemplo)",
-  "ingredientes": ["1 xícara de arroz", "2 xícaras de água", "1 litro de leite", "1 lata de leite condensado", "1 pau de canela", "Canela em pó a gosto"],
-  "preparo": ["Cozinhe o arroz na água com o pau de canela até secar.", "Acrescente o leite e cozinhe em fogo baixo, mexendo, por cerca de 20 minutos.", "Junte o leite condensado, mexa por mais 5 minutos e desligue.", "Sirva morno ou gelado, com canela em pó."]
- },
- {
   "id": "bolo-de-cenoura",
   "titulo": "Bolo de Cenoura (exemplo)",
-  "ingredientes": ["3 cenouras médias", "4 ovos", "1 xícara de óleo", "2 xícaras de açúcar", "2 e 1/2 xícaras de farinha de trigo", "1 colher (sopa) de fermento"],
-  "preparo": ["Bata no liquidificador a cenoura, os ovos e o óleo.", "Misture com o açúcar e a farinha e acrescente o fermento por último.", "Asse em forma untada a 180 °C por cerca de 40 minutos."]
+  "ingredientes": [
+   "3 cenouras médias",
+   "4 ovos",
+   "1 xícara de óleo",
+   "2 xícaras de açúcar",
+   "2 e 1/2 xícaras de farinha de trigo",
+   "1 colher (sopa) de fermento"
+  ],
+  "preparo": [
+   "Bata no liquidificador a cenoura, os ovos e o óleo.",
+   "Misture com o açúcar e a farinha e acrescente o fermento por último.",
+   "Asse em forma untada a 180 °C por cerca de 40 minutos."
+  ]
  }
 ]
