@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Editor · Receitas da Nana</title>
+<style>
+:root{--v:#25562d;--vd:#0d2f10;--o:#ad8330;--bg:#f0ede8;--t:#202020}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:18px/1.5 "Times New Roman",Times,serif}
+header{background:var(--vd);color:var(--bg);text-align:center;padding:22px 16px;border-bottom:4px solid var(--o)}
+h1{margin:0;font-size:1.7rem}
+main{max-width:640px;margin:0 auto;padding:12px 16px 40px}
+section{background:#f0f2f6;border-left:5px solid var(--o);border-radius:10px;padding:14px 16px;margin:14px 0}
+h2{margin:0 0 6px;color:var(--v);font-size:1.3rem}
+label{display:block;font-weight:bold;margin-top:10px}
+small{font-weight:normal;color:#3d3d3d}
+input,textarea{width:100%;padding:10px 12px;font:inherit;border:2px solid var(--v);border-radius:8px;background:#fff;color:var(--t)}
+textarea{min-height:150px}
+button{font:bold 1rem "Times New Roman",serif;padding:12px 16px;margin:12px 8px 0 0;border:2px solid var(--v);border-radius:10px;background:var(--v);color:#fff;cursor:pointer}
+button.s{background:none;color:var(--v)}
+button.d{background:none;border-color:#9b2c2c;color:#9b2c2c}
+#ls button{display:block;width:100%;margin:6px 0 0;text-align:left;color:var(--vd);background:#fff}
+#m{min-height:1.5em;font-style:italic;color:var(--v)}
+</style>
+</head>
+<body>
+<header><h1>Editor · Receitas da Nana</h1></header>
+<main>
+<p id="m"></p>
+<section><h2>Acesso</h2>
+<label>Usuário do GitHub<input id="o" autocapitalize="none" autocomplete="off"></label>
+<label>Repositório<input id="r" autocapitalize="none" autocomplete="off"></label>
+<label>Branch<input id="b" value="main" autocapitalize="none"></label>
+<label>Token <small>(fica salvo só neste aparelho)</small><input id="t" type="password" autocomplete="off"></label>
+<button onclick="entrar()">Entrar</button></section>
+<div id="ed" hidden>
+<section><h2>Receitas publicadas</h2><div id="ls"></div></section>
+<section><h2 id="ft">Nova receita</h2>
+<label>Título<input id="ti"></label>
+<label>Ingredientes <small>(um por linha)</small><textarea id="in"></textarea></label>
+<label>Modo de preparo <small>(um passo por linha)</small><textarea id="pr"></textarea></label>
+<button onclick="salvar()">Salvar receita</button><button class="s" onclick="novo()">Nova receita</button><button class="d" id="ex" onclick="excluir()" hidden>Excluir</button>
+</section></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),msg=t=>$('#m').textContent=t;
+const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const lines=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
+const slug=t=>n(t).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'receita';
+let c=JSON.parse(localStorage.getItem('nana')||'{}'),data=[],sha='',cur=null;
+for(const k of 'orbt')if(c[k])$('#'+k).value=c[k];
+
+async function gh(m,body){
+  const r=await fetch(`https://api.github.com/repos/${c.o}/${c.r}/contents/receitas.json`+(m=='GET'?'?ref='+c.b:''),
+    {method:m,headers:{Authorization:'Bearer '+c.t,Accept:'application/vnd.github+json'},body:body&&JSON.stringify(body)});
+  if(!r.ok)throw Error(r.status);return r.json();
+}
+async function entrar(){
+  c={o:$('#o').value.trim(),r:$('#r').value.trim(),b:$('#b').value.trim()||'main',t:$('#t').value.trim()};
+  localStorage.setItem('nana',JSON.stringify(c));msg('Conectando…');
+  try{
+    const j=await gh('GET');sha=j.sha;
+    data=JSON.parse(decodeURIComponent(escape(atob(j.content))));
+    $('#ed').hidden=false;lista();novo();msg('Conectado.');
+  }catch(x){msg('Não foi possível entrar (erro '+x.message+'). Confira usuário, repositório, branch e token.')}
+}
+function lista(){
+  $('#ls').innerHTML='';
+  [...data].sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt')).forEach(r=>{
+    const b=document.createElement('button');b.className='s';b.textContent=r.titulo;
+    b.onclick=()=>{cur=r.id;$('#ft').textContent='Editando receita';$('#ti').value=r.titulo;
+      $('#in').value=r.ingredientes.join('\n');$('#pr').value=r.preparo.join('\n');$('#ex').hidden=false;$('#ft').scrollIntoView()};
+    $('#ls').append(b);
+  });
+}
+function novo(){cur=null;$('#ft').textContent='Nova receita';['#ti','#in','#pr'].forEach(i=>$(i).value='');$('#ex').hidden=true}
+async function enviar(ok){
+  msg('Enviando…');
+  try{
+    const j=await gh('PUT',{message:'Atualiza receitas',content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,1)))),sha,branch:c.b});
+    sha=j.content.sha;lista();novo();msg(ok+' Aparece no site em cerca de 1 minuto.');
+  }catch(x){msg('Erro ao salvar ('+x.message+'). Toque em Entrar e tente de novo.')}
+}
+function salvar(){
+  const t=$('#ti').value.trim(),I=lines('#in'),P=lines('#pr');
+  if(!t||!I.length||!P.length)return msg('Preencha título, ingredientes e modo de preparo.');
+  let r=data.find(x=>x.id==cur);
+  if(!r){const b=slug(t);let id=b,k=2;while(data.some(x=>x.id==id))id=b+'-'+k++;r={id};data.push(r)}
+  Object.assign(r,{titulo:t,ingredientes:I,preparo:P});enviar('Receita salva.');
+}
+function excluir(){if(!confirm('Excluir esta receita?'))return;data=data.filter(x=>x.id!=cur);enviar('Receita excluída.')}
+</script>
+</body>
+</html>

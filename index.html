@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d2f10">
+<title>Receitas da Nana</title>
+<style>
+:root{--v:#25562d;--vd:#0d2f10;--o:#ad8330;--od:#b4730a;--bg:#f0ede8;--cd:#f0f2f6;--t:#202020;--c:#3d3d3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:19px/1.55 "Times New Roman",Times,serif}
+header{background:var(--vd);color:var(--bg);text-align:center;padding:30px 16px 24px;border-bottom:4px solid var(--o)}
+header a{color:inherit;text-decoration:none}
+h1{margin:0;font-size:2.3rem;letter-spacing:.5px;line-height:1.1}
+header p{margin:6px 0 0;color:#e0cb94;font-style:italic}
+main{max-width:640px;margin:0 auto;padding:0 16px 40px}
+.sb{position:sticky;top:0;z-index:2;background:var(--bg);padding:14px 0 6px}
+input[type=search]{width:100%;padding:13px 20px;font:inherit;border:2px solid var(--v);border-radius:999px;background:#fff;color:var(--t)}
+input[type=search]:focus,a:focus-visible,button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+.let{color:var(--od);font-size:1.6rem;font-weight:bold;margin:22px 0 4px;border-bottom:1px solid var(--o)}
+.card{display:block;background:var(--cd);border-left:5px solid var(--o);border-radius:10px;padding:14px 16px;margin:9px 0;color:var(--vd);font-size:1.2rem;text-decoration:none;box-shadow:0 1px 3px #0002}
+.card:active{background:#e2e5ec}
+.card small{display:block;color:var(--od);font-size:1rem;letter-spacing:2px}
+.back{display:inline-block;margin:16px 0 4px;color:var(--v);font-weight:bold;text-decoration:none}
+h2{font-size:2.1rem;line-height:1.15;color:var(--vd);margin:8px 0 6px}
+h3{color:var(--v);font-size:1.35rem;margin:28px 0 6px;border-bottom:2px solid var(--o);padding-bottom:2px}
+.stars small{color:var(--c);font-style:italic}
+.stars button{background:none;border:0;font-size:2.1rem;line-height:1;color:#bdb8ae;padding:2px 4px;cursor:pointer}
+.stars button.on{color:var(--od)}
+.ing{list-style:none;padding:0;margin:0}
+.ing label{display:flex;gap:14px;align-items:center;padding:11px 2px;border-bottom:1px solid #ddd8cf;cursor:pointer}
+.ing input{appearance:none;-webkit-appearance:none;flex:none;margin:0;width:27px;height:27px;border:2px solid var(--v);border-radius:6px;background:#fff}
+.ing input:checked{background:var(--v)}
+.ing input:checked::after{content:"✓";display:block;color:#fff;text-align:center;font-size:19px;line-height:23px}
+.ing input:checked+span{text-decoration:line-through;color:#77736b}
+.lk{background:none;border:0;color:var(--v);font:inherit;text-decoration:underline;padding:8px 0;cursor:pointer}
+ol{padding-left:1.5em;margin:8px 0}
+ol li{margin:0 0 14px;padding-left:4px}
+ol li::marker{color:var(--od);font-weight:bold}
+.acts{display:flex;gap:10px;margin-top:32px}
+.acts>*{flex:1;text-align:center;padding:14px 8px;border:2px solid var(--v);border-radius:10px;background:var(--v);color:#fff;font:bold 1.05rem "Times New Roman",serif;text-decoration:none;cursor:pointer}
+.acts .s{background:none;color:var(--v)}
+.pr,.ft{display:none}
+@media print{
+@page{size:A4;margin:18mm}
+body{background:#fff;color:#000;font-size:12.5pt;line-height:1.5}
+header,.no,.sb{display:none!important}
+main{max-width:none;padding:0}
+.pr{display:block;text-align:center;font-style:italic;font-size:10pt;letter-spacing:2px;border-bottom:.5pt solid #000;padding-bottom:4pt}
+h2{color:#000;text-align:center;font-size:24pt;margin:16pt 0 4pt}
+h3{color:#000;border-bottom:.75pt solid #000;font-size:14pt}
+.ing label{padding:5pt 0;border-bottom:.25pt dotted #777}
+.ing input{width:12pt;height:12pt;border:1pt solid #000;border-radius:2pt;background:#fff!important}
+.ing input::after{content:none!important}
+.ing input:checked+span{text-decoration:none;color:#000}
+ol li::marker{color:#000}
+li{break-inside:avoid}
+.ft{display:block;margin-top:26pt;text-align:center;font-size:9pt;font-style:italic}
+}
+</style>
+</head>
+<body>
+<header><a href="#"><h1>Receitas da Nana</h1><p>Coleção de receitas</p></a></header>
+<main id="app"><p style="text-align:center;font-style:italic">Carregando…</p></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),M='me.prochaskaa@gmail.com';
+const L=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const n=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const star=k=>{const v=L('st:'+k)||0;return v?'★'.repeat(v)+'☆'.repeat(5-v):''};
+let R=[];
+
+function home(){
+  app.innerHTML='<div class="sb"><input type="search" id="q" placeholder="Buscar receita ou ingrediente" autocomplete="off"></div><div id="ls"></div>';
+  $('#q').oninput=lista;lista();
+}
+function lista(){
+  const t=n($('#q').value.trim());
+  const a=R.filter(r=>!t||n(r.titulo+' '+r.ingredientes.join(' ')).includes(t)).sort((x,y)=>x.titulo.localeCompare(y.titulo,'pt'));
+  let h='',l='';
+  a.forEach(r=>{
+    const c=n(r.titulo)[0].toUpperCase();
+    if(c!=l){l=c;h+=`<div class="let">${e(c)}</div>`}
+    const s=star(r.id);
+    h+=`<a class="card" href="#${encodeURIComponent(r.id)}">${e(r.titulo)}${s?`<small>${s}</small>`:''}</a>`;
+  });
+  $('#ls').innerHTML=h||`<p style="text-align:center;font-style:italic">${R.length?'Nenhuma receita encontrada.':'Ainda não há receitas.'}</p>`;
+}
+function view(r){
+  const ck=L('ck:'+r.id)||[];
+  app.innerHTML=`<a class="back no" href="#">← Todas as receitas</a><span class="pr">Receitas da Nana</span>
+<h2>${e(r.titulo)}</h2><div class="stars no" id="sr"></div>
+<h3>Ingredientes</h3>
+<ul class="ing">${r.ingredientes.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}"${ck.includes(i)?' checked':''}><span>${e(x)}</span></label></li>`).join('')}</ul>
+<button class="lk no" id="lm">Desmarcar tudo</button>
+<h3>Modo de preparo</h3>
+<ol>${r.preparo.map(x=>`<li>${e(x)}</li>`).join('')}</ol>
+<div class="ft">Receitas da Nana</div>
+<div class="acts no"><button onclick="print()">Imprimir (A4)</button><a class="s" id="fb">Enviar feedback</a></div>`;
+  const sr=$('#sr'),draw=()=>{
+    const v=L('st:'+r.id)||0;
+    sr.innerHTML='<small>Sua nota </small>'+[1,2,3,4,5].map(i=>`<button class="${i<=v?'on':''}" data-v="${i}" aria-label="${i} de 5 estrelas">★</button>`).join('');
+    $('#fb').href=`mailto:${M}?subject=${encodeURIComponent('Feedback: '+r.titulo)}&body=${encodeURIComponent(v?`Minha nota: ${v}/5\n\n`:'')}`;
+  };
+  draw();
+  sr.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const v=+b.dataset.v;L('st:'+r.id,v==(L('st:'+r.id)||0)?0:v);draw()};
+  $('.ing').onchange=()=>L('ck:'+r.id,[...document.querySelectorAll('.ing input')].flatMap((x,i)=>x.checked?[i]:[]));
+  $('#lm').onclick=()=>{L('ck:'+r.id,[]);document.querySelectorAll('.ing input').forEach(x=>x.checked=false)};
+}
+function route(){
+  const id=decodeURIComponent(location.hash.slice(1)),r=R.find(x=>x.id===id);
+  document.title=r?r.titulo+' · Receitas da Nana':'Receitas da Nana';
+  r?view(r):home();scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+fetch('receitas.json?'+Date.now()).then(r=>r.json()).then(d=>{R=d;route()})
+ .catch(()=>{app.innerHTML='<p>Não foi possível carregar as receitas. Abra o site pelo endereço publicado (GitHub Pages), não pelo arquivo direto no computador.</p>'});
+</script>
+</body>
+</html>
