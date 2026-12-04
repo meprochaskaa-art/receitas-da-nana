@@ -123,5 +123,20 @@
    "Bata bem e coloque a gelatina aos poucos com o liquidificador ligado para não empelotar.",
    "Colocar em um pirex, ralar cascas de limão por cima e servir."
   ]
+ },
+ {
+  "id": "farinha-stroissel",
+  "titulo": "Farinha Stroissel",
+  "ingredientes": [
+   "1 pacote de manteiga",
+   "3 xícaras de açúcar",
+   "4 xícaras de farinha",
+   "canela a gosto",
+   "essência de amêndoa a gosto"
+  ],
+  "preparo": [
+   "Ammase tudo até dar o ponto de esfarelar.",
+   "Ponha a massa na assadeira, e asse até virar farinha."
+  ]
  }
 ]
